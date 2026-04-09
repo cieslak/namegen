@@ -18,13 +18,13 @@ struct NameGen: ParsableCommand {
         }
     }
     
-    @Argument(help: "Number of names to generate.")
+    @Option(name: [.long, .short], help: "Number of names to generate.")
     var number: Int = 20
     
-    @Argument(help: "Minimum number of syllables.")
+    @Option(name: [.long, .customLong("min")], help: "Minimum number of syllables.")
     var minimumSyllables: Int = 3
     
-    @Argument(help: "Maximum number of syllables.")
+    @Option(name: [.long, .customLong("max")], help: "Maximum number of syllables.")
     var maximumSyllables: Int = 5
     
     mutating func validate() throws {
