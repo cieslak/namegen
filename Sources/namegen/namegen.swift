@@ -31,15 +31,13 @@ struct NameGen: ParsableCommand {
         guard minimumSyllables > 0 else {
             throw ValidationError("Minimum syllables must be greater than zero.")
         }
-        guard maximumSyllables > minimumSyllables else {
-            throw ValidationError("Maximum syllables must be more than minimum syllables.")
-        }
-        guard number > 0 else {
-            throw ValidationError("Must generate at least one name.")
+        guard maximumSyllables >= minimumSyllables else {
+            throw ValidationError("Maximum syllables must be equal to or more than minimum syllables.")
         }
     }
     
     mutating func run() throws {
+        
         let vowels: [NameFragment] = [["a", 7], ["e", 7], ["i", 7], ["o", 7], ["u", 7],
         ["a", 7], ["e", 7], ["i", 7], ["o", 7], ["u", 7],
         ["a", 7], ["e", 7], ["i", 7], ["o", 7], ["u", 7],
